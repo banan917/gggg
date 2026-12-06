@@ -2,465 +2,127 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Diana ♡</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Diana ♡</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    background: #100912;
-    color: #fff0f5;
-    font-family: 'Comfortaa', sans-serif;
-    overflow-x: hidden;
-}
-
-#background {
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 50% 45%, #57243f 0%, #251323 45%, #100912 100%);
-    z-index: -3;
-}
-
-#particles {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 3;
-}
-
-.particle {
-    position: absolute;
-    bottom: -40px;
-    color: #ff9fc5;
-    text-shadow: 0 0 15px #ff579d;
-    animation: fly linear forwards;
-}
-
-@keyframes fly {
-    0% {
-        transform: translateY(0) rotate(0);
-        opacity: 0;
-    }
-    15% { opacity: .9; }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-.star {
-    position: fixed;
-    color: #ffe2ef;
-    pointer-events: none;
-    animation: twinkle 2s infinite alternate;
-}
-
-@keyframes twinkle {
-    from { opacity: .15; transform: scale(.7); }
-    to { opacity: .9; transform: scale(1.3); }
-}
-
-main {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 35px 18px;
-}
-
-.container {
-    width: 100%;
-    max-width: 600px;
-    text-align: center;
-    animation: entrance 1.4s ease;
-}
-
-@keyframes entrance {
-    from { opacity: 0; transform: translateY(35px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.tag {
-    color: #f5a4c6;
-    font-size: 10px;
-    letter-spacing: 5px;
-    margin-bottom: 25px;
-}
-
-h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(55px, 12vw, 85px);
-    line-height: 1;
-    background: linear-gradient(120deg,#fff,#ff9fc5,#ffe0ed);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin-bottom: 20px;
-}
-
-.subtitle {
-    color: #e7bfd0;
-    font-size: 13px;
-    line-height: 2;
-}
-
-.heart {
-    font-size: 75px;
-    color: #ff7eae;
-    display: inline-block;
-    margin: 28px 0;
-    text-shadow: 0 0 35px #ff4e92;
-    animation: heartbeat 1.8s infinite;
-}
-
-@keyframes heartbeat {
-    0%,100% { transform: scale(1); }
-    15% { transform: scale(1.18); }
-    30% { transform: scale(1); }
-    45% { transform: scale(1.12); }
-}
-
-button {
-    padding: 16px 30px;
-    border: 1px solid #ffffff40;
-    border-radius: 40px;
-    background: linear-gradient(120deg,#d94c86,#8d326a);
-    color: white;
-    font-family: inherit;
-    font-size: 12px;
-    cursor: pointer;
-    transition: .35s;
-    box-shadow: 0 8px 35px #d94c8640;
-}
-
-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 40px #ff4e9270;
-}
-
-.letter {
-    display: none;
-    margin-top: 35px;
-    padding: 35px 27px;
-    border: 1px solid #ffbfdc35;
-    border-radius: 25px;
-    background: linear-gradient(145deg,#ffffff18,#ffffff06);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 20px 80px #0006;
-    animation: openLetter 1s ease;
-}
-
-@keyframes openLetter {
-    from { opacity: 0; transform: translateY(30px) scale(.94); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.letter h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 42px;
-    color: #ffb2d0;
-    margin-bottom: 25px;
-}
-
-.letter p {
-    font-size: 12px;
-    color: #f8e3ed;
-    line-height: 2.2;
-    margin-bottom: 19px;
-}
-
-.divider {
-    color: #ff9fc5;
-    margin: 25px 0;
-    letter-spacing: 8px;
-}
-
-.signature {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
-    font-style: italic;
-    color: #ffa5c8;
-    margin: 25px 0;
-}
-
-.surprise {
-    display: none;
-    margin-top: 30px;
-    animation: openLetter 1.5s ease;
-}
-
-.surprise h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 40px;
-    color: #ffc0d8;
-}
-
-.surprise p {
-    margin-top: 15px;
-    line-height: 2;
-    font-size: 12px;
-}
-
-.footer {
-    margin-top: 40px;
-    font-size: 9px;
-    letter-spacing: 4px;
-    color: #b98a9f;
-}
-
-.music {
-    position: fixed;
-    right: 20px;
-    top: 20px;
-    z-index: 5;
-    padding: 12px 16px;
-    font-size: 11px;
-}
-
-@media(max-width:480px) {
-    .letter { padding: 28px 19px; }
-    .letter p { font-size: 11px; }
-    .letter h2 { font-size: 35px; }
-}
-</style>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <div id="background"></div>
 <div id="particles"></div>
 
+<button class="music" id="musicButton">♫ Музыка</button>
+
 <audio id="music" loop>
     <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<button class="music" onclick="toggleMusic()" id="musicButton">
-    ♫ Музыка
-</button>
-
 <main>
-<div class="container">
+    <div class="container">
 
-    <div class="tag">A LITTLE GIFT FOR YOU</div>
+        <div class="tag">A LITTLE GIFT FOR YOU</div>
 
-    <h1>For Diana</h1>
+        <h1>For Diana</h1>
 
-    <div class="subtitle">
-        Не нужен особенный повод,<br>
-        чтобы напомнить тебе,<br>
-        насколько ты замечательный человек.
-    </div>
-
-    <div class="heart">♡</div>
-
-    <br>
-
-    <button onclick="openLetter()" id="start">
-        Для тебя, Диана ♡
-    </button>
-
-    <div class="letter" id="letter">
-
-        <h2>Маленькое письмо...</h2>
-
-        <p>
-            Диана, я просто захотел сделать тебе
-            что-нибудь приятное. Без праздника,
-            без причины и без особенного повода.
-            Просто потому, что ты этого заслуживаешь.
-        </p>
-
-        <p>
-            Знаешь, далеко не каждый день встречаешь
-            человека, с которым можно смеяться
-            над какой-то абсолютной глупостью,
-            разговаривать обо всём на свете
-            и просто быть собой.
-        </p>
-
-        <p>
-            Я действительно ценю тебя.
-            Твою улыбку, твой характер,
-            твою доброту и даже твои маленькие
-            странности, которые делают тебя тобой.
-        </p>
-
-        <p>
-            Хочу, чтобы у тебя всегда было много
-            поводов улыбаться, чтобы мечты
-            постепенно становились реальностью,
-            а рядом были люди, которые искренне
-            дорожат тобой.
-        </p>
-
-        <p>
-            Спасибо за наши разговоры,
-            за смех, за приятные моменты
-            и за то, что ты есть в моей жизни.
-        </p>
-
-        <div class="divider">✧ ♡ ✧</div>
-
-        <div class="signature">
-            Ты очень дорога мне.
+        <div class="subtitle">
+            Не нужен особенный повод,<br>
+            чтобы напомнить тебе,<br>
+            насколько ты замечательный человек.
         </div>
 
-        <p>
-            И пусть этот маленький подарок
-            хотя бы немного поднимет тебе настроение.
-        </p>
+        <div class="heart">♡</div>
 
-        <button onclick="finalSurprise()">
-            А теперь ещё кое-что...
+        <button id="start">
+            Для тебя, Диана ♡
         </button>
 
-        <div class="surprise" id="surprise">
+        <section class="letter" id="letter">
 
-            <h2>Оставайся собой ♡</h2>
+            <h2>Маленькое письмо...</h2>
 
             <p>
-                Никогда не забывай,<br>
-                насколько ты прекрасный человек.<br><br>
-                И знай, что у тебя есть друг,<br>
-                который очень тобой дорожит.
+                Диана, я просто захотел сделать тебе
+                что-нибудь приятное. Без праздника,
+                без причины и без особенного повода.
+                Просто потому, что ты этого заслуживаешь.
             </p>
 
-            <div style="font-size:55px;margin-top:25px">
-                ♡
+            <p>
+                Знаешь, далеко не каждый день встречаешь
+                человека, с которым можно смеяться
+                над какой-то абсолютной глупостью,
+                разговаривать обо всём на свете
+                и просто быть собой.
+            </p>
+
+            <p>
+                Я действительно ценю тебя.
+                Твою улыбку, твой характер,
+                твою доброту и даже твои маленькие
+                странности, которые делают тебя тобой.
+            </p>
+
+            <p>
+                Хочу, чтобы у тебя всегда было много
+                поводов улыбаться, чтобы мечты
+                постепенно становились реальностью,
+                а рядом были люди, которые искренне
+                дорожат тобой.
+            </p>
+
+            <p>
+                Спасибо за наши разговоры,
+                за смех, за приятные моменты
+                и за то, что ты есть в моей жизни.
+            </p>
+
+            <div class="divider">✧ ♡ ✧</div>
+
+            <div class="signature">
+                Ты очень дорога мне.
             </div>
 
-            <p style="color:#ffb3d0">
-                This little world is for you.
+            <p>
+                Пусть этот маленький подарок
+                хотя бы немного поднимет тебе настроение.
             </p>
 
+            <button id="surpriseButton">
+                А теперь ещё кое-что...
+            </button>
+
+            <div class="surprise" id="surprise">
+                <h2>Оставайся собой ♡</h2>
+
+                <p>
+                    Никогда не забывай,<br>
+                    насколько ты прекрасный человек.<br><br>
+                    И знай, что у тебя есть друг,<br>
+                    который очень тобой дорожит.
+                </p>
+
+                <div class="final-heart">♡</div>
+
+                <p class="final-text">
+                    This little world is for you.
+                </p>
+            </div>
+
+        </section>
+
+        <div class="footer">
+            MADE WITH CARE · JUST FOR YOU
         </div>
 
     </div>
-
-    <div class="footer">
-        MADE WITH CARE · JUST FOR YOU
-    </div>
-
-</div>
 </main>
 
-<script>
-
-const particles = document.getElementById('particles');
-
-function createParticle() {
-    const p = document.createElement('div');
-    p.className = 'particle';
-
-    const symbols = ['♡','♥','✧','❤','❀'];
-
-    p.textContent = symbols[
-        Math.floor(Math.random() * symbols.length)
-    ];
-
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.fontSize = (14 + Math.random() * 25) + 'px';
-    p.style.animationDuration = (6 + Math.random() * 7) + 's';
-
-    particles.appendChild(p);
-
-    setTimeout(() => p.remove(), 14000);
-}
-
-setInterval(createParticle, 500);
-
-
-// Мерцающие звёзды
-
-for(let i = 0; i < 45; i++) {
-    const s = document.createElement('div');
-
-    s.className = 'star';
-    s.textContent = '✦';
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.top = Math.random() * 100 + 'vh';
-    s.style.fontSize = (5 + Math.random() * 10) + 'px';
-    s.style.animationDelay = Math.random() * 3 + 's';
-
-    document.body.appendChild(s);
-}
-
-
-// Музыка
-
-const music = document.getElementById('music');
-
-function toggleMusic() {
-    const btn = document.getElementById('musicButton');
-
-    if(music.paused) {
-        music.play().then(() => {
-            btn.textContent = '♫ Выключить';
-        }).catch(() => {
-            btn.textContent = '♫ Попробовать снова';
-        });
-    } else {
-        music.pause();
-        btn.textContent = '♫ Музыка';
-    }
-}
-
-
-// Открытие письма
-
-function openLetter() {
-    document.getElementById('start').style.display = 'none';
-
-    const letter = document.getElementById('letter');
-    letter.style.display = 'block';
-
-    music.play().catch(() => {});
-
-    document.getElementById('musicButton').textContent =
-        '♫ Выключить';
-
-    for(let i = 0; i < 30; i++) {
-        setTimeout(createParticle, i * 70);
-    }
-
-    setTimeout(() => {
-        letter.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center'
-        });
-    }, 200);
-}
-
-
-// Финальный сюрприз
-
-function finalSurprise() {
-    const surprise = document.getElementById('surprise');
-
-    surprise.style.display = 'block';
-
-    for(let i = 0; i < 60; i++) {
-        setTimeout(createParticle, i * 55);
-    }
-
-    surprise.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-    });
-}
-
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
+
