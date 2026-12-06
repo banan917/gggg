@@ -1,0 +1,263 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #100912;
+    color: #fff0f5;
+    font-family: 'Comfortaa', sans-serif;
+    overflow-x: hidden;
+}
+
+#background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 45%,
+        #57243f 0%, #251323 45%, #100912 100%);
+    z-index: -3;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.particle {
+    position: absolute;
+    bottom: -40px;
+    color: #ff9fc5;
+    text-shadow: 0 0 15px #ff579d;
+    animation: fly linear forwards;
+}
+
+@keyframes fly {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% { opacity: .9; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.star {
+    position: fixed;
+    color: #ffe2ef;
+    pointer-events: none;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+        transform: scale(.7);
+    }
+    to {
+        opacity: .9;
+        transform: scale(1.3);
+    }
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 18px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    animation: entrance 1.4s ease;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tag {
+    color: #f5a4c6;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 12vw, 85px);
+    line-height: 1;
+    background: linear-gradient(120deg, #fff, #ff9fc5, #ffe0ed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #e7bfd0;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.heart {
+    font-size: 75px;
+    color: #ff7eae;
+    display: inline-block;
+    margin: 28px 0;
+    text-shadow: 0 0 35px #ff4e92;
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.18); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
+button {
+    padding: 16px 30px;
+    border: 1px solid #ffffff40;
+    border-radius: 40px;
+    background: linear-gradient(120deg, #d94c86, #8d326a);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .35s;
+    box-shadow: 0 8px 35px #d94c8640;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px #ff4e9270;
+}
+
+.music {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    z-index: 5;
+    padding: 12px 16px;
+    font-size: 11px;
+}
+
+.letter {
+    display: none;
+    margin-top: 35px;
+    padding: 35px 27px;
+    border: 1px solid #ffbfdc35;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #ffffff18, #ffffff06);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 80px #0006;
+    animation: openLetter 1s ease;
+}
+
+@keyframes openLetter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: #ffb2d0;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 12px;
+    color: #f8e3ed;
+    line-height: 2.2;
+    margin-bottom: 19px;
+}
+
+.divider {
+    color: #ff9fc5;
+    margin: 25px 0;
+    letter-spacing: 8px;
+}
+
+.signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-style: italic;
+    color: #ffa5c8;
+    margin: 25px 0;
+}
+
+.surprise {
+    display: none;
+    margin-top: 30px;
+    animation: openLetter 1.5s ease;
+}
+
+.surprise h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    color: #ffc0d8;
+}
+
+.surprise p {
+    margin-top: 15px;
+    line-height: 2;
+    font-size: 12px;
+}
+
+.final-heart {
+    font-size: 55px;
+    margin-top: 25px;
+    color: #ff9fc5;
+    animation: heartbeat 1.8s infinite;
+}
+
+.final-text {
+    color: #ffb3d0;
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #b98a9f;
+}
+
+@media (max-width: 480px) {
+    .letter {
+        padding: 28px 19px;
+    }
+
+    .letter p {
+        font-size: 11px;
+    }
+
+    .letter h2 {
+        font-size: 35px;
+    }
+}
